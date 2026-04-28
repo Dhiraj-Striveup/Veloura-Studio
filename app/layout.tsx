@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display, Sora } from "next/font/google";
+import { salonImages } from "@/lib/salon-data";
 import "./globals.css";
 
 const inter = Inter({
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Veloura Studio",
     description: "Luxury salon, skin, makeup, and spa rituals in a calm rose-gold studio.",
-    images: ["/assets/veloura-salon-hero.png"]
+    images: [salonImages.hero]
   }
 };
 

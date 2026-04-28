@@ -33,6 +33,12 @@ export type GalleryItem = {
   alt: string;
 };
 
+export type HeroSlide = {
+  src: string;
+  alt: string;
+  objectPosition: string;
+};
+
 export const brand = {
   name: "Veloura Studio",
   eyebrow: "Hair, Skin & Bridal Studio",
@@ -47,6 +53,37 @@ export const brand = {
   offer: "Bridal trials available"
 };
 
+export const salonImages = {
+  hero: "https://images.unsplash.com/photo-1675034743339-0b0747047727?auto=format&fit=crop&q=80&w=2200",
+  hair: "https://images.unsplash.com/photo-1750263147685-1bee1cdb8c44?auto=format&fit=crop&q=80&w=1600",
+  skin: "https://images.unsplash.com/photo-1706795034830-de41aee06afa?auto=format&fit=crop&q=80&w=1600",
+  bridal: "https://images.unsplash.com/photo-1773688199710-040ad7ddac18?auto=format&fit=crop&q=80&w=1600",
+  spa: "https://images.unsplash.com/photo-1757689373248-a6cd07328ba5?auto=format&fit=crop&q=80&w=1600"
+};
+
+export const heroSlides: HeroSlide[] = [
+  {
+    src: salonImages.hero,
+    alt: "Real salon interior with styling mirrors and a client appointment",
+    objectPosition: "center"
+  },
+  {
+    src: salonImages.hair,
+    alt: "Stylist and client consulting at a salon mirror before hair styling",
+    objectPosition: "center"
+  },
+  {
+    src: salonImages.bridal,
+    alt: "Bride having makeup applied by a makeup artist",
+    objectPosition: "center"
+  },
+  {
+    src: salonImages.skin,
+    alt: "Client receiving a real spa facial massage",
+    objectPosition: "center"
+  }
+];
+
 export const services: Service[] = [
   {
     slug: "gloss-style-ritual",
@@ -59,8 +96,8 @@ export const services: Service[] = [
     priceLabel: "$85-$110",
     duration: "60 min",
     mediaClass: "hair",
-    image: "/assets/service-hair.png",
-    imageAlt: "Glossy brunette hair styled into soft waves in a luxury rose gold salon",
+    image: salonImages.hair,
+    imageAlt: "Client consulting with a stylist at a salon station before a hair appointment",
     highlights: ["Consultation before styling", "Gloss-enhancing cleanse", "Soft wave or sleek finish", "Heat protection"],
     idealFor: ["Dinner plans", "Events", "A polished weekly reset"]
   },
@@ -75,8 +112,8 @@ export const services: Service[] = [
     priceLabel: "$120-$155",
     duration: "75 min",
     mediaClass: "skin",
-    image: "/assets/service-skin.png",
-    imageAlt: "Luxury facial treatment with rose quartz tools and soft spa linens",
+    image: salonImages.skin,
+    imageAlt: "Real spa facial massage with a client resting on a treatment table",
     highlights: ["Barrier-friendly cleanse", "Rose quartz massage", "Custom mask", "Aftercare notes"],
     idealFor: ["Pre-event skin", "Dryness", "Sensitive skin"]
   },
@@ -91,8 +128,8 @@ export const services: Service[] = [
     priceLabel: "$420-$620",
     duration: "3.5 hr",
     mediaClass: "bridal",
-    image: "/assets/service-bridal.png",
-    imageAlt: "Elegant bridal makeup and hair preparation in a blush beauty suite",
+    image: salonImages.bridal,
+    imageAlt: "Bride having makeup applied by a makeup artist before a wedding",
     highlights: ["Trial appointment", "Timeline planning", "Hair and makeup", "Touch-up kit"],
     idealFor: ["Wedding mornings", "Engagement photos", "Reception looks"]
   },
@@ -107,8 +144,8 @@ export const services: Service[] = [
     priceLabel: "$150-$190",
     duration: "90 min",
     mediaClass: "spa",
-    image: "/assets/service-spa.png",
-    imageAlt: "Premium spa renewal ritual with warm towels and aromatherapy oils",
+    image: salonImages.spa,
+    imageAlt: "Spa facial treatment with towels and gloved hands in a treatment room",
     highlights: ["Aromatherapy welcome", "Scalp massage", "Body polish", "Warm towel finish"],
     idealFor: ["Reset days", "Gift appointments", "Quiet recovery"]
   }
@@ -121,7 +158,7 @@ export const treatments: Treatment[] = [
     description: "A wash, prep, and loose wave style for dinner plans, photos, or a polished reset.",
     price: "$85-$110",
     duration: "60 min",
-    image: "/assets/service-hair.png"
+    image: salonImages.hair
   },
   {
     category: "Hair",
@@ -129,7 +166,7 @@ export const treatments: Treatment[] = [
     description: "Smooth volume, light movement, and a clean finish without the heavy salon feel.",
     price: "$95-$125",
     duration: "70 min",
-    image: "/assets/service-hair.png"
+    image: salonImages.hair
   },
   {
     category: "Skin",
@@ -137,7 +174,7 @@ export const treatments: Treatment[] = [
     description: "Gentle cleanse, massage, custom mask, and simple aftercare notes.",
     price: "$120-$155",
     duration: "75 min",
-    image: "/assets/service-skin.png"
+    image: salonImages.skin
   },
   {
     category: "Skin",
@@ -145,7 +182,7 @@ export const treatments: Treatment[] = [
     description: "A calm hydration-focused facial for makeup days, photos, or travel recovery.",
     price: "$135-$165",
     duration: "80 min",
-    image: "/assets/service-skin.png"
+    image: salonImages.skin
   },
   {
     category: "Bridal",
@@ -153,7 +190,7 @@ export const treatments: Treatment[] = [
     description: "Reference review, skin notes, hair direction, and a wearable test look.",
     price: "$210-$280",
     duration: "2 hr",
-    image: "/assets/service-bridal.png"
+    image: salonImages.bridal
   },
   {
     category: "Bridal",
@@ -161,7 +198,7 @@ export const treatments: Treatment[] = [
     description: "Hair, makeup, final touch-ups, and a calm schedule for the day.",
     price: "$420-$620",
     duration: "3.5 hr",
-    image: "/assets/service-bridal.png"
+    image: salonImages.bridal
   },
   {
     category: "Spa",
@@ -169,7 +206,7 @@ export const treatments: Treatment[] = [
     description: "Warm towels, aromatherapy, scalp massage, and a slow body polish.",
     price: "$150-$190",
     duration: "90 min",
-    image: "/assets/service-spa.png"
+    image: salonImages.spa
   },
   {
     category: "Spa",
@@ -177,7 +214,7 @@ export const treatments: Treatment[] = [
     description: "A softer reset for tired skin, shoulders, scalp, and nervous-system calm.",
     price: "$165-$210",
     duration: "100 min",
-    image: "/assets/service-spa.png"
+    image: salonImages.spa
   }
 ];
 
@@ -213,8 +250,8 @@ export const galleryItems: GalleryItem[] = [
     stylist: "Elena",
     caption: "Signature blowout by Elena",
     className: "gallery-large",
-    src: "/assets/service-hair.png",
-    alt: "Luxury salon styling suite with glossy brunette hair styling"
+    src: salonImages.hair,
+    alt: "Client and stylist talking beside a salon mirror before hair styling"
   },
   {
     title: "Skin ritual",
@@ -222,8 +259,8 @@ export const galleryItems: GalleryItem[] = [
     stylist: "Mira",
     caption: "Rose Quartz Facial by Mira",
     className: "gallery-crop-one",
-    src: "/assets/service-skin.png",
-    alt: "Rose quartz facial treatment with soft linens and premium skincare"
+    src: salonImages.skin,
+    alt: "Client receiving a real facial massage in a spa treatment room"
   },
   {
     title: "Bridal prep",
@@ -231,8 +268,8 @@ export const galleryItems: GalleryItem[] = [
     stylist: "Sofia",
     caption: "Bridal soft glam by Sofia",
     className: "gallery-crop-two",
-    src: "/assets/service-bridal.png",
-    alt: "Elegant bridal beauty preparation with rose gold makeup details"
+    src: salonImages.bridal,
+    alt: "Makeup artist applying bridal makeup to a bride"
   },
   {
     title: "Spa renewal",
@@ -240,8 +277,8 @@ export const galleryItems: GalleryItem[] = [
     stylist: "Mira",
     caption: "Velvet renewal skin ritual by Mira",
     className: "gallery-crop-three",
-    src: "/assets/service-spa.png",
-    alt: "Luxury spa ritual with warm towels and aromatherapy products"
+    src: salonImages.spa,
+    alt: "Close-up of a towel spa facial treatment"
   }
 ];
 
@@ -277,21 +314,21 @@ export const results = [
     title: "Soft waves, less effort",
     before: "Hair felt flat and needed polish before dinner",
     after: "Loose waves, smoother ends, and a lighter finish",
-    image: "/assets/service-hair.png",
+    image: salonImages.hair,
     metric: "60 min"
   },
   {
     title: "Hydrated skin before photos",
     before: "Skin felt tight and a little dull",
     after: "Calmer texture and a fresher surface glow",
-    image: "/assets/service-skin.png",
+    image: salonImages.skin,
     metric: "75 min"
   },
   {
     title: "Bridal look with room to breathe",
     before: "Trial notes, sensitive skin, long ceremony day",
     after: "Soft glam that held without feeling heavy",
-    image: "/assets/service-bridal.png",
+    image: salonImages.bridal,
     metric: "3.5 hr"
   }
 ];

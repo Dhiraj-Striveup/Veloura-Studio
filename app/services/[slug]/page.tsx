@@ -31,7 +31,7 @@ export function generateMetadata({ params }: ServicePageProps): Metadata {
     openGraph: {
       title: `${service.title} | ${brand.name}`,
       description: service.longDescription,
-      images: ["/assets/veloura-salon-hero.png"]
+      images: [service.image]
     }
   };
 }
@@ -55,9 +55,10 @@ export default function ServicePage({ params }: ServicePageProps) {
             </span>
           </Link>
           <div className="nav-menu service-nav-menu">
-            <Link href="/#services">Services</Link>
+            <Link href="/#treatments">Treatments</Link>
+            <Link href="/#salon">The Salon</Link>
             <Link href="/#gallery">Gallery</Link>
-            <Link href="/#reviews">Reviews</Link>
+            <Link href="/#faq">FAQ</Link>
             <Link href="/#booking">Book</Link>
           </div>
           <Link className="btn btn-primary nav-cta" href="#booking">
@@ -77,8 +78,8 @@ export default function ServicePage({ params }: ServicePageProps) {
           />
           <div className="service-hero-overlay" />
           <Reveal className="service-hero-content">
-            <Link className="back-link" href="/#services">
-              Back to services
+            <Link className="back-link" href="/#treatments">
+              Back to treatments
             </Link>
             <p className="eyebrow">{service.category}</p>
             <h1>{service.title}</h1>

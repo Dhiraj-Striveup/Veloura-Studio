@@ -1,23 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BookingForm } from "@/components/booking-form";
+import { HeroSlider } from "@/components/hero-slider";
+import { IntroLoader } from "@/components/intro-loader";
 import { MobileNav } from "@/components/mobile-nav";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
 import { Reveal } from "@/components/reveal";
-import { ServiceShowcase } from "@/components/service-showcase";
+import { TreatmentMenu } from "@/components/treatment-menu";
 import {
-  artists,
   bookingSteps,
   brand,
   galleryItems,
+  heroSlides,
   reasons,
-  results,
+  salonImages,
   services,
   testimonials,
-  trustItems
+  treatments
 } from "@/lib/salon-data";
-
-const heroImage = "/assets/veloura-salon-hero.png";
 
 function CalendarIcon() {
   return (
@@ -44,16 +44,6 @@ function ChatIcon() {
   );
 }
 
-function InstagramIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <path d="M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z" />
-      <path d="M17.5 6.5h.01" />
-    </svg>
-  );
-}
-
 function StarRating({ rating }: { rating: number }) {
   return (
     <div className="star-rating" aria-label={`${rating} out of 5 stars`}>
@@ -69,6 +59,7 @@ function StarRating({ rating }: { rating: number }) {
 export default function Home() {
   return (
     <>
+      <IntroLoader />
       <a className="skip-link" href="#booking">
         Skip to booking
       </a>
@@ -76,10 +67,10 @@ export default function Home() {
       <header className="site-header" aria-label="Primary navigation">
         <nav className="nav">
           <Link className="brand" href="#top" aria-label="Veloura Studio home">
-            <span className="brand-mark">V</span>
+            {/* <span className="brand-mark">V</span> */}
             <span>
               <strong>Veloura</strong>
-              <small>Studio</small>
+              <strong>Studio</strong>
             </span>
           </Link>
 
@@ -87,37 +78,31 @@ export default function Home() {
 
           <Link className="btn btn-primary nav-cta" href="#booking">
             <CalendarIcon />
-            Check Availability
+            Book appointment
           </Link>
         </nav>
       </header>
 
       <main id="top">
-        <section className="hero" aria-labelledby="hero-title">
-          <Image
-            className="hero-image"
-            src={heroImage}
-            alt="Premium rose gold salon suite with glossy brunette hair styling"
-            fill
-            priority
-            sizes="100vw"
-          />
-          <div className="hero-overlay" />
-          <Reveal className="hero-content">
+        <section className="editorial-hero" aria-labelledby="hero-title">
+          <HeroSlider slides={heroSlides} />
+          <div className="editorial-hero-overlay" />
+
+          <Reveal className="editorial-hero-copy">
             <p className="eyebrow">{brand.eyebrow}</p>
             <h1 id="hero-title">
-              Veloura <em>Studio</em>
+              Veloura <span>Studio</span>
             </h1>
             <p className="hero-copy">
-              Bespoke hair, skin, and bridal styling - by appointment, never rushed.
+              Bespoke hair, skin, bridal, and spa rituals in a calm private studio, designed around comfort, health, and a finish that still feels like you.
             </p>
             <div className="hero-actions">
               <Link className="btn btn-primary" href="#booking">
                 <CalendarIcon />
-                Check Availability
+                Book appointment
               </Link>
-              <Link className="btn btn-ghost" href="#services">
-                View Services
+              <Link className="btn btn-ghost" href="#treatments">
+                View treatments
               </Link>
             </div>
             <div className="hero-proof" aria-label="Salon highlights">
@@ -130,36 +115,54 @@ export default function Home() {
               <span>
                 <strong>{brand.transformations}</strong>
               </span>
-              <span>
-                <strong>Trials</strong> available
-              </span>
             </div>
           </Reveal>
         </section>
 
-        <Reveal as="section" className="trust-band" aria-label="Trust highlights">
-          {trustItems.map((item) => (
-            <p key={item}>{item}</p>
-          ))}
-        </Reveal>
-
-        <section className="section services-section" id="services" aria-labelledby="services-title">
-          <Reveal className="section-heading">
-            <p className="eyebrow">Signature Services</p>
-            <h2 id="services-title">Services with clear timing and honest pricing.</h2>
-            <p>Choose the appointment that matches the day you are planning. We can refine the details gently when we confirm your time.</p>
+        <section className="section feature-strip" aria-label="Veloura experience highlights">
+          <Reveal className="feature-card feature-card-large">
+            <Image src={salonImages.skin} alt="Client receiving a real spa facial massage" fill sizes="(max-width: 980px) 100vw, 45vw" />
+            <h2>Focused on health</h2>
           </Reveal>
-
-          <ServiceShowcase services={services} />
+          <Reveal className="feature-card">
+            <Image src={salonImages.hair} alt="Stylist and client consulting in a salon mirror" fill sizes="(max-width: 980px) 50vw, 25vw" />
+            <h2>Always treated with love & care</h2>
+          </Reveal>
+          <Reveal className="feature-card">
+            <Image src={salonImages.bridal} alt="Bride having makeup applied by a makeup artist" fill sizes="(max-width: 980px) 50vw, 25vw" />
+            <h2>A unique experience worth remembering</h2>
+          </Reveal>
         </section>
 
-        <section className="section split-section">
+        <section className="section studio-intro" aria-labelledby="approach-title">
+          <Reveal>
+            <p className="eyebrow">A newly polished approach</p>
+            <h2 id="approach-title">Reinventing the salon experience.</h2>
+          </Reveal>
+          <Reveal>
+            <p>
+              Veloura is built for unrushed appointments, thoughtful product choices, and quietly luxurious results. Every visit begins with a conversation and ends with practical aftercare.
+            </p>
+          </Reveal>
+        </section>
+
+        <section className="section treatments-section" id="treatments" aria-labelledby="treatments-title">
+          <Reveal className="section-heading">
+            <p className="eyebrow">Treatments</p>
+            <h2 id="treatments-title">Clear rituals, transparent pricing.</h2>
+            <p>Select a focused treatment or a full beauty plan. We confirm the exact timing and artist fit before your visit.</p>
+          </Reveal>
+
+          <TreatmentMenu treatments={treatments} />
+        </section>
+
+        <section className="section split-section" id="salon" aria-labelledby="salon-title">
           <Reveal className="offer-panel">
-            <p className="eyebrow">Limited Offer</p>
-            <h2>Bridal trials are open for late spring dates.</h2>
-            <p>Send your date, venue timing, and reference photos. We will suggest a practical trial window before the final booking.</p>
-            <Link className="btn btn-primary" href="#booking">
-              Ask About Bridal
+            <p className="eyebrow">The salon</p>
+            <h2 id="salon-title">A private studio for softer, healthier beauty days.</h2>
+            <p>Clean tools, quiet suites, warm towels, and enough time to settle in before the service begins.</p>
+            <Link className="btn btn-primary" href="#gallery">
+              See the finish
             </Link>
           </Reveal>
 
@@ -178,69 +181,35 @@ export default function Home() {
           <Reveal className="section-heading">
             <p className="eyebrow">Portfolio</p>
             <h2 id="gallery-title">A quieter kind of polish.</h2>
-            <p>Hair, skin, bridal, and spa references for the finish clients usually ask us to keep: clean, soft, and wearable.</p>
+            <p>References for the finish clients usually ask us to keep: clean, soft, wearable, and photo-ready without feeling overdone.</p>
           </Reveal>
 
           <PortfolioShowcase items={galleryItems} />
         </section>
 
-        <section className="section results-section" aria-labelledby="results-title">
-          <Reveal className="section-heading">
-            <p className="eyebrow">Results</p>
-            <h2 id="results-title">What clients usually come in asking for.</h2>
-            <p>Not dramatic makeovers. Just real appointment goals, calmer finishes, and a clear plan before you sit down.</p>
+        <section className="section location-section" id="contact" aria-labelledby="location-title">
+          <Reveal className="location-image">
+            <Image src={salonImages.hero} alt="Real salon interior with styling mirrors and clients" fill sizes="(max-width: 980px) 100vw, 50vw" />
           </Reveal>
-
-          <div className="results-grid">
-            {results.map((result) => (
-              <Reveal as="article" className="result-card" key={result.title}>
-                <div className="result-image">
-                  <Image src={result.image} alt={result.title} fill sizes="(max-width: 980px) 100vw, 33vw" />
-                  <span>{result.metric}</span>
-                </div>
-                <div className="result-copy">
-                  <h3>{result.title}</h3>
-                  <div>
-                    <span>Before</span>
-                    <p>{result.before}</p>
-                  </div>
-                  <div>
-                    <span>After</span>
-                    <p>{result.after}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        <section className="section artists-section" aria-labelledby="artists-title">
-          <Reveal className="section-heading">
-            <p className="eyebrow">Artists</p>
-            <h2 id="artists-title">Small team, specific hands.</h2>
-            <p>Each artist has a lane, so your booking is matched to the kind of finish you actually want.</p>
+          <Reveal className="location-copy">
+            <p className="eyebrow">Location</p>
+            <h2 id="location-title">Visit the studio.</h2>
+            <address>
+              {brand.address}
+              <br />
+              {brand.hours}
+            </address>
+            <div className="location-actions">
+              <a href={`tel:${brand.tel}`}>
+                <PhoneIcon />
+                {brand.phone}
+              </a>
+              <a href={brand.whatsapp}>
+                <ChatIcon />
+                WhatsApp
+              </a>
+            </div>
           </Reveal>
-
-          <div className="artists-grid">
-            {artists.map((artist) => (
-              <Reveal as="article" className="artist-card" key={artist.name}>
-                <div className="artist-avatar">{artist.initials}</div>
-                <div className="artist-copy">
-                  <p>{artist.role}</p>
-                  <h3>{artist.name}</h3>
-                  <div className="specialty-tags" aria-label={`${artist.name} specialties`}>
-                    {artist.specialties.map((specialty) => (
-                      <span key={specialty}>{specialty}</span>
-                    ))}
-                  </div>
-                  <small>{artist.specialty}</small>
-                </div>
-                <a className="instagram-link" href={artist.instagram} aria-label={`${artist.name} on Instagram`}>
-                  <InstagramIcon />
-                </a>
-              </Reveal>
-            ))}
-          </div>
         </section>
 
         <section className="section reviews-section" id="reviews" aria-labelledby="reviews-title">
@@ -277,7 +246,7 @@ export default function Home() {
         <section className="section process-section" aria-labelledby="process-title">
           <Reveal className="section-heading">
             <p className="eyebrow">How Booking Works</p>
-            <h2 id="process-title">No guessing, no pressure.</h2>
+            <h2 id="process-title">Book now, confirm calmly.</h2>
             <p>Your form is a request, not a locked appointment. We confirm the final time and artist fit with you first.</p>
           </Reveal>
 
@@ -317,7 +286,7 @@ export default function Home() {
         <section className="section booking-section" id="booking" aria-labelledby="booking-title">
           <Reveal className="booking-copy">
             <p className="eyebrow">Book Your Visit</p>
-            <h2 id="booking-title">Your glow appointment starts here.</h2>
+            <h2 id="booking-title">Your appointment starts here.</h2>
             <p>
               Tell us what you are planning and a Veloura concierge will confirm the best artist, service length,
               and available time. No payment is required to request an appointment.
@@ -355,7 +324,8 @@ export default function Home() {
         </div>
         <div>
           <h3>Explore</h3>
-          <Link href="#services">Services</Link>
+          <Link href="#treatments">Treatments</Link>
+          <Link href="#salon">The Salon</Link>
           <Link href="#gallery">Portfolio</Link>
           <Link href="#booking">Check Availability</Link>
         </div>
@@ -363,7 +333,7 @@ export default function Home() {
 
       <Link className="mobile-booking" href="#booking">
         <CalendarIcon />
-        Check Availability
+        Book appointment
       </Link>
     </>
   );
